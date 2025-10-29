@@ -1,0 +1,20 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlserver"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  productId                 String   @id @default(uuid()) @map("ProductID")
+  productName        String   @map("ProductName")
+  productDescription String   @map("ProductDescription")
+  unitsLeft          Int      @map("UnitsLeft")
+  createdAt          DateTime @default(now()) @map("CreatedAt")
+  updatedAt          DateTime @updatedAt @map("UpdatedAt")
+  isDeleted          Boolean  @map("IsDeleted") @default(false)
+
+  @@map("Products")
+}

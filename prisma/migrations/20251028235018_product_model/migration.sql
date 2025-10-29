@@ -1,0 +1,28 @@
+BEGIN TRY
+
+BEGIN TRAN;
+
+-- CreateTable
+CREATE TABLE [dbo].[Products] (
+    [ProductID] NVARCHAR(1000) NOT NULL,
+    [ProductName] NVARCHAR(1000) NOT NULL,
+    [ProductDescription] NVARCHAR(1000) NOT NULL,
+    [UnitsLeft] INT NOT NULL,
+    [CreatedAt] DATETIME2 NOT NULL CONSTRAINT [Products_CreatedAt_df] DEFAULT CURRENT_TIMESTAMP,
+    [UpdatedAt] DATETIME2 NOT NULL,
+    [IsDeleted] BIT NOT NULL CONSTRAINT [Products_IsDeleted_df] DEFAULT 0,
+    CONSTRAINT [Products_pkey] PRIMARY KEY CLUSTERED ([ProductID])
+);
+
+COMMIT TRAN;
+
+END TRY
+BEGIN CATCH
+
+IF @@TRANCOUNT > 0
+BEGIN
+    ROLLBACK TRAN;
+END;
+THROW
+
+END CATCH
